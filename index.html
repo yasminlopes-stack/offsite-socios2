@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Offsite Sócios · Fazenda Boa Vista</title>
+<style>
+@import url('https://fonts.cdnfonts.com/css/tt-hoves-pro-trial');
+
+:root {
+  --navy:   #0D1B3E;
+  --white:  #ffffff;
+  --pink:   #C4007A;
+  --bg:     #eeeef0;
+  --card:   #ffffff;
+  --muted:  #8f94ad;
+  --border: #dcdde6;
+  --body:   #1a2040;
+  --soft:   #f5f5f8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { background: var(--bg); font-size: 20px; }
+
+body {
+  font-family: 'TT Hoves Pro Trial','TT Hoves',system-ui,sans-serif;
+  color: var(--body);
+  background: var(--bg);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--navy);
+  padding: 28px 20px 26px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(196,0,122,0.09);
+  pointer-events: none;
+}
+.hero-logo {
+  width: 140px;
+  margin-bottom: 22px;
+  position: relative;
+}
+.hero-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--pink);
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.hero-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+
+/* ─── STICKY NAV ─── */
+.nav {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  box-shadow: 0 2px 10px rgba(13,27,62,0.08);
+  width: 100%;
+}
+.nav-btn {
+  flex: 1;
+  padding: 22px 4px 20px;
+  font-family: 'TT Hoves Pro Trial','TT Hoves',system-ui,sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px;
+  cursor: pointer;
+  transition: color 0.14s, border-color 0.14s;
+}
+.nav-btn.on {
+  color: var(--navy);
+  border-bottom-color: var(--pink);
+}
+
+/* ─── SECTIONS ─── */
+.sec { display: none; }
+.sec.on { display: block; }
+
+/* ─── CATEGORY TITLE ─── */
+.cat {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--navy);
+  padding: 28px 20px 12px;
+  border-bottom: 2px solid var(--navy);
+  margin: 0 20px 14px;
+}
+
+/* ─── PLACE CARD ─── */
+.cards { padding: 0 20px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.12s;
+}
+.card:active { box-shadow: 0 4px 16px rgba(13,27,62,0.10); }
+
+.card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 20px 16px;
+}
+.card-ico {
+  width: 56px; height: 56px;
+  border-radius: 12px;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.card-info { flex: 1; min-width: 0; }
+.card-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--body);
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.card-desc {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.card-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 8px;
+}
+.card-hours::before { content: '🕐'; font-size: 15px; }
+.card-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(13,27,62,0.07);
+  color: var(--navy);
+  margin-top: 8px;
+}
+.card-alert {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pink);
+  margin-top: 8px;
+}
+
+.card-foot {
+  display: flex;
+  border-top: 1px solid var(--border);
+  background: var(--soft);
+}
+.card-link {
+  flex: 1;
+  padding: 18px 13px;
+  font-family: 'TT Hoves Pro Trial','TT Hoves',system-ui,sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+  text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 58px;
+  transition: background 0.1s;
+}
+.card-link:active { background: var(--border); }
+.card-link + .card-link { border-left: 1px solid var(--border); }
+
+/* ─── INFO CARDS ─── */
+.info-wrap { padding: 0 20px 4px; }
+
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.info-ico {
+  font-size: 28px;
+  width: 56px; height: 56px;
+  background: var(--bg);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.info-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pink);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.info-text {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.info-text strong { color: var(--body); font-weight: 600; }
+
+.info-note {
+  border-left: 4px solid var(--navy);
+  background: var(--card);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.dress {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pink);
+  padding: 10px 0 6px;
+}
+.dress span { font-weight: 400; color: var(--muted); }
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center;
+  padding: 32px 20px 60px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.footer strong { color: var(--body); }
+.pra-cima {
+  display: block;
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: 0.04em;
+}
+
+/* ─── SECTION PADDING ─── */
+.sec { padding-bottom: 4px; }
+.sec-start { padding-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo"><svg width="100%" height="auto" viewBox="0 0 896 163" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M27.4585 46.2535C29.9288 46.2535 32.294 47.0419 34.3438 48.4085C36.3936 49.8276 38.023 51.7723 38.9165 54.085C39.81 56.3976 40.1254 58.9205 39.5998 61.4434C39.1268 63.9137 37.9179 66.1737 36.1834 67.9608C34.4489 69.6953 32.2414 70.9041 29.7711 71.3772C27.3008 71.8502 24.8305 71.5874 22.623 70.6939C20.3629 69.6953 18.4182 68.1185 17.0516 65.9635C15.7376 63.8611 14.9492 61.3908 14.9492 58.8679C14.9492 57.186 15.3171 55.5567 15.9479 54.0324C16.5786 52.5082 17.4721 51.0891 18.6284 49.8802C19.7322 48.6713 21.1513 47.7778 22.623 47.1471C24.0946 46.5163 25.7766 46.1484 27.4059 46.1484" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M130.127 110.848C115.463 98.1811 101.482 78.7865 89.1828 92.2944C79.9322 102.491 89.393 110.27 94.3336 115.053C107.106 127.825 123.82 145.117 137.538 156.785C142.111 160.675 145.317 161.726 148.733 162.462C158.825 164.774 164.606 155.839 162.661 147.167C160.822 138.81 150.836 130.453 148.943 129.454C156.039 119.363 160.612 107.589 162.241 95.2378C164.554 78.8916 161.768 62.1251 154.304 47.4609C143.635 26.6472 124.293 13.2969 109.576 8.72424C101.587 6.25393 94.2811 7.09489 90.6019 9.828C86.2394 12.9816 84.0845 20.4977 87.6585 26.5946C88.2893 27.6984 89.1302 28.6444 90.1288 29.3803C91.1275 30.1687 92.2312 30.6417 93.4401 31.0096C98.591 32.2711 108.682 34.9516 117.302 41.9946C126.868 49.5107 133.543 60.1803 136.224 72.2691C139.167 85.1988 136.644 101.124 130.337 110.848" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17.9312 87.5569C10.6779 90.6579 9.57415 97.2279 11.0458 104.218C13.411 115.414 22.7141 130.919 29.8623 138.382C40.5319 149.367 53.4091 157.567 68.4938 160.773C80.8453 163.453 94.3532 163.506 101.712 160.983C112.381 157.304 114.221 136.648 96.5082 136.385C93.6174 136.385 90.4638 136.595 87.0474 136.753C80.162 137.016 73.3293 135.912 66.8644 133.442C60.3995 130.971 54.5654 127.24 49.5196 122.404C45.3674 118.515 41.951 113.889 39.4807 108.686C37.9565 105.48 36.5374 102.063 35.3285 98.6996C34.6978 96.7548 34.7503 94.8101 33.594 92.8129C31.9647 90.1323 29.4943 88.1876 26.6561 87.2415C23.7653 86.2429 20.6643 86.4005 17.8786 87.6094H17.9312V87.5569Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M69.1119 52.0859C73.0013 52.0859 76.6805 53.1897 79.8867 55.3972C83.0403 57.5522 85.5631 60.6532 87.0348 64.3324C88.5065 68.0116 88.8744 71.901 88.1386 75.7904C87.3502 79.6799 85.5632 83.1488 82.8826 85.987C80.202 88.7727 76.6805 90.6123 73.0013 91.4007C69.2696 92.1891 65.3276 91.7686 61.8061 90.297C58.2846 88.8253 55.2887 86.1973 53.0812 82.9911C50.9788 79.785 49.875 75.8956 49.875 71.9536C49.875 66.6976 51.9248 61.6518 55.5515 57.9201C59.2307 54.1883 64.1187 52.0859 69.2696 52.0859H69.1119Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M50.1198 0.0525611C53.0632 0.0525611 56.0065 0.946078 58.4769 2.62799C60.9472 4.30991 62.8919 6.78022 64.0482 9.56589C65.152 12.3516 65.5199 15.4526 64.8892 18.5011C64.311 21.497 62.8393 24.2827 60.7369 26.4376C58.6345 28.5926 55.954 30.1168 53.0106 30.6424C50.0673 31.2206 47.0188 30.9052 44.2857 29.7489C41.5526 28.54 39.1348 26.5953 37.558 24.0724C35.8761 21.5495 35.0352 18.5011 35.0352 15.5052C35.0352 11.4055 36.6645 7.51606 39.4502 4.52015C42.2359 1.62935 46.1253 0 50.1198 0V0.0525611Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9.46078 17.2891C11.3529 17.2891 13.1925 17.8672 14.7168 18.9184C16.241 19.9696 17.5024 21.4939 18.2383 23.2809C18.9216 25.0154 19.1318 27.0126 18.8164 28.9048C18.4485 30.7969 17.555 32.584 16.241 33.898C14.927 35.212 13.2451 36.2106 11.4055 36.5785C9.5659 36.9465 7.67374 36.7888 5.93926 36.0004C4.20479 35.3171 2.73311 34.0557 1.62936 32.4263C0.578159 30.7969 0 28.9048 0 27.0126C0 24.4372 0.998637 21.9669 2.78567 20.1273C4.52015 18.2877 6.99046 17.3416 9.46078 17.3416V17.2891Z" fill="white"/>
+<path d="M386.917 32.5938H366.523V130.303H386.917V32.5938Z" fill="white"/>
+<path d="M529.109 32.5938H427.301V52.9344H468.035V130.303H488.323V52.9344H529.109V32.5938Z" fill="white"/>
+<path d="M585.842 130.308C579.956 130.466 574.121 129.835 568.34 128.469C564.188 127.575 560.351 125.578 557.145 122.792C554.254 120.006 552.204 116.38 551.153 112.49C549.891 107.339 549.261 102.084 549.418 96.8275V66.1851C549.366 60.9291 549.891 55.6206 551.153 50.5748C552.151 46.6328 554.149 43.0062 557.145 40.168C560.351 37.3823 564.188 35.385 568.34 34.4915C574.121 33.1775 579.956 32.5468 585.842 32.6519H610.493V51.153H585.842C583.319 51.153 580.797 51.3632 578.326 51.9414C576.592 52.3619 574.962 53.2028 573.596 54.4643C572.387 55.7257 571.546 57.2499 571.231 59.037C570.81 61.4022 570.6 63.8199 570.653 66.1851V72.8077H651.227V90.1524H570.653V97.0378C570.653 99.5081 570.81 101.873 571.283 104.344C571.651 106.078 572.387 107.655 573.596 108.916C574.91 110.178 576.539 110.966 578.326 111.281C580.849 111.755 583.372 111.965 585.895 111.912H651.227V130.413H585.842V130.308Z" fill="white"/>
+<path d="M708.377 130.308C702.49 130.466 696.551 129.835 690.822 128.469C686.67 127.575 682.833 125.578 679.574 122.792C676.684 120.006 674.581 116.38 673.583 112.49C672.321 107.339 671.69 102.084 671.848 96.8275V66.1851C671.795 60.9291 672.321 55.6206 673.583 50.5748C674.581 46.6328 676.578 43.0062 679.574 40.168C682.78 37.3823 686.67 35.385 690.822 34.4915C696.604 33.1775 702.49 32.5468 708.377 32.6519H773.499V51.4158H709.376C706.643 51.4158 703.962 51.626 701.282 52.2042C699.389 52.6247 697.707 53.5182 696.288 54.8847C695.027 56.3039 694.081 57.9858 693.765 59.8254C693.292 62.2957 692.977 64.8186 693.082 67.3414V95.9866C693.082 98.5094 693.292 101.137 693.765 103.555C694.133 105.395 695.027 107.077 696.288 108.391C697.707 109.705 699.442 110.651 701.334 110.966C704.015 111.439 706.748 111.755 709.481 111.649H773.499V130.256H708.377V130.308Z" fill="white"/>
+<path d="M895.437 109.898H875.148V130.292H895.437V109.898Z" fill="white"/>
+<path d="M875.167 32.5938V71.2778H814.04V32.5938H793.699V130.303H814.04V91.6711H875.167V104.864H895.508V32.5938H875.167Z" fill="white"/>
+<path d="M345.892 142.482L322.45 125.19C323.659 124.402 324.763 123.666 325.867 122.667C328.81 119.881 330.912 116.255 331.911 112.26C333.173 107.109 333.803 101.958 333.751 96.6499V66.0075C333.803 60.7516 333.278 55.443 331.911 50.3447C330.912 46.4027 328.81 42.8286 325.867 40.043C324.763 39.0443 323.502 38.1508 322.188 37.3624C319.822 35.9433 317.247 34.8921 314.514 34.3665C308.68 33.0525 302.793 32.4218 296.801 32.5269H256.698C252.178 32.7371 247.71 33.3679 243.295 34.3665C240.562 34.9447 238.039 35.9959 235.621 37.3624C234.36 38.1508 233.099 39.0443 231.942 40.043C228.999 42.8286 226.896 46.4553 225.898 50.4498C224.636 55.6007 224.006 60.7516 224.058 66.0601V96.7025C224.006 101.958 224.531 107.267 225.898 112.365C226.896 116.307 228.999 119.881 231.942 122.667C233.046 123.666 234.307 124.559 235.621 125.348C237.987 126.767 240.562 127.818 243.295 128.344C249.129 129.658 255.016 130.288 261.008 130.183H300.217L319.349 142.43H345.892V142.482ZM253.912 110.894C252.02 110.526 250.233 109.632 248.761 108.318C247.5 107.004 246.606 105.322 246.238 103.483C245.765 100.96 245.45 98.437 245.555 95.9141V67.269C245.555 64.7461 245.765 62.2232 246.238 59.7529C246.606 57.8608 247.5 56.1789 248.761 54.8123C250.181 53.4983 251.915 52.5522 253.807 52.1317C256.488 51.5536 259.221 51.2908 261.954 51.3433H298.903C300.533 51.501 302.215 51.6061 303.844 51.9741C305.736 52.342 307.523 53.2355 308.995 54.5495C310.256 55.8635 311.15 57.5454 311.518 59.385C311.991 61.9079 312.306 64.4308 312.201 66.9536V95.5988C312.201 98.1216 311.991 100.645 311.518 103.115C311.15 105.007 310.256 106.689 308.995 108.055C307.576 109.369 305.841 110.316 303.949 110.736C301.269 111.314 298.536 111.577 295.802 111.524H258.853C257.224 111.367 255.542 111.262 253.912 110.894Z" fill="white"/>
+</svg>
+</div>
+  <div class="hero-label">Encontro de Fundadores · Abril 2025</div>
+  <h1 class="hero-title">Offsite<br><em>Sócios</em></h1>
+  <div class="hero-meta">
+    <span class="hero-pill">10 · 11 · 12 abr</span>
+    <span class="hero-pill">Porto Feliz · SP</span>
+    <span class="hero-pill">Fasano</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn on" onclick="go('espacos',this)">Espaços</button>
+  <button class="nav-btn" onclick="go('infos',this)">Infos</button>
+</div>
+
+<!-- ═══ ESPAÇOS ═══ -->
+<div class="sec on sec-start" id="sec-espacos">
+
+  <div class="cat">Da programação</div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🏨</div>
+        <div class="card-info">
+          <div class="card-name">Hotel Fasano Boa Vista</div>
+          <div class="card-desc">Sede principal. Check-in, almoços, reunião estratégica e palestras.</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/yH9eDTupS79SqE3r6" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🎯</div>
+        <div class="card-info">
+          <div class="card-name">Centro Poliesportivo</div>
+          <div class="card-desc">Paintball, tênis, beach tênis, vôlei e futebol.</div>
+          <span class="card-tag">Paintball</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://goo.gl/maps/57GPT84j3qYSLTnQ6" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🎳</div>
+        <div class="card-info">
+          <div class="card-name">Clube Social</div>
+          <div class="card-desc">Boliche, sala de jogos, tênis e beach tênis.</div>
+          <span class="card-tag">Boliche</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/LFyQFVPjVkxPuV2G9" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat">Para explorar</div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">⛳</div>
+        <div class="card-info">
+          <div class="card-name">Golf Club House 1</div>
+          <div class="card-desc">Campo Randall Thompson. Ponto mais alto da fazenda — pôr do sol imperdível. Restaurante com aperitivos.</div>
+          <div class="card-hours">Qua–Dom · 7h às 17h</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/7VBJn91ZoErN7HYeA" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">⛳</div>
+        <div class="card-info">
+          <div class="card-name">Golf Club House 2</div>
+          <div class="card-desc">Campo Arnold Palmer. Vista linda com bar em funcionamento.</div>
+          <div class="card-hours">Sex–Dom · 7h às 15h</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/1VaA75wiam2TTnnm9" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🏃</div>
+        <div class="card-info">
+          <div class="card-name">Parque dos Esportes</div>
+          <div class="card-desc">Triathlon: bike, corrida, natação em lago com raia, sports club house e playground.</div>
+          <div class="card-alert">⚠️ Retirar voucher na recepção — isenta de day use</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/K8G5GuiBbvEh5eUb7" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">💆</div>
+        <div class="card-info">
+          <div class="card-name">SPA Boa Vista</div>
+          <div class="card-desc">Spa completo com academia.</div>
+          <div class="card-hours">9h às 19h · Academia a partir das 7h</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://goo.gl/maps/6wdo6WcptqSuFwhY9" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🐎</div>
+        <div class="card-info">
+          <div class="card-name">Centro Equestre</div>
+          <div class="card-desc">Cavalos dos proprietários e aulas de equitação.</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://goo.gl/maps/41efSHJvBBCADbFB7" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🐓</div>
+        <div class="card-info">
+          <div class="card-name">Fazendinha</div>
+          <div class="card-desc">Animais e espaço rural para visitar.</div>
+          <div class="card-hours">7h às 17h · Todos os dias</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/UkB6VqcZU7uVFLjN9" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🌱</div>
+        <div class="card-info">
+          <div class="card-name">Horta</div>
+          <div class="card-desc">Horta do condomínio perto das baias.</div>
+          <div class="card-hours">Somente aos sábados</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/UdcQrnsX4rpbLcpC8" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🛍️</div>
+        <div class="card-info">
+          <div class="card-name">BV Market</div>
+          <div class="card-desc">Centrinho com diversas lojas.</div>
+          <div class="card-hours">Qua–Dom · 10h às 18h</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://bvmarket.com.br/" target="_blank" class="card-link">🌐 Site</a>
+        <a href="https://maps.app.goo.gl/nqxUmSPxhKLismXz9" target="_blank" class="card-link">📍 Maps</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat">Essenciais</div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🚁</div>
+        <div class="card-info">
+          <div class="card-name">Heliponto</div>
+          <div class="card-desc">Agendamento com mínimo 2h de antecedência via recepção do hotel.</div>
+          <div class="card-hours">24h</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/5dhUDV7TacPs9Q6s6" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="card-ico">🚑</div>
+        <div class="card-info">
+          <div class="card-name">Ambulatório</div>
+          <div class="card-desc">Plantão 24h com médico e ambulância.</div>
+          <div class="card-hours">24h</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a href="https://maps.app.goo.gl/8GxxV1sou6UzwA3V9" target="_blank" class="card-link">📍 Abrir no Maps</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ INFOS ═══ -->
+<div class="sec sec-start" id="sec-infos">
+  <div class="info-wrap">
+
+    <div class="info-card">
+      <div class="info-ico">🚗</div>
+      <div>
+        <div class="info-title">Limite de velocidade</div>
+        <div class="info-text">A fazenda possui radares, com limite de <strong>30 km/h</strong>. Multa de <strong>R$ 3.004,53</strong> em caso de ultrapassagem.</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-ico">🚑</div>
+      <div>
+        <div class="info-title">Ambulatório</div>
+        <div class="info-text">Plantão <strong>24h com médico e ambulância</strong>. Em emergência, acione a recepção imediatamente.</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-ico">🎟️</div>
+      <div>
+        <div class="info-title">Parque dos Esportes</div>
+        <div class="info-text">Retirar <strong>voucher na recepção</strong> antes de ir — isenta do day use.</div>
+      </div>
+    </div>
+
+    <div class="info-note">
+      Consumos extras no hotel — itens do frigobar e serviços adicionais — são de responsabilidade do hóspede.
+    </div>
+
+    <div class="dress">
+      Dress code: <span>roupas confortáveis, estilo casual.</span>
+    </div>
+
+    <div class="footer">
+      Programação sujeita a ajustes.<br>
+      Em caso de dúvidas, procure a organização.<br>
+      <span class="pra-cima">Pra cima! 🚀</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function go(name, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('sec-' + name).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Compensar o encolhimento do iframe do Apps Script
+(function() {
+  function fixScale() {
+    var screenW = window.screen.width || 390;
+    var viewW   = window.innerWidth  || 390;
+    // Se o viewport interno for menor que a tela real, o iframe encolheu
+    if (viewW < screenW * 0.8) {
+      var ratio = screenW / viewW;
+      document.body.style.zoom = ratio.toFixed(2);
+    } else {
+      document.body.style.zoom = '1';
+    }
+  }
+  fixScale();
+  window.addEventListener('resize', fixScale);
+})();
+</script>
+</body>
+</html>
